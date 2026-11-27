@@ -2,14 +2,13 @@
 
 Địa chỉ web: https://cryborg1211.github.io/cryborgrepo/
 
-Web tĩnh để theo dõi KPI của lộ trình đào tạo (7 module, 35 giờ). Không cần cài đặt, không có máy chủ.
+Web tĩnh để theo dõi KPI của lộ trình đào tạo (7 bài học, 35 giờ). Không cần cài đặt, không có máy chủ. Thiết kế cho người lớn tuổi: chữ to, nút lớn, một cột, ít chữ.
 
-- Tích từng bài thực hành, dán link bằng chứng.
-- Chấm 4 tiêu chí sản phẩm (0 / 2 / 4) và bài bấm giờ.
-- Đánh dấu vi phạm tuân thủ (module bị giới hạn tối đa 60 điểm).
-- Tự tính điểm module, KPI tổng, xếp loại, điều kiện Đạt, hạn chót, số module đúng hạn.
-- Lưu lịch sử mọi thay đổi kèm KPI tại thời điểm đó; biểu đồ KPI theo thời gian.
-- Xuất / nhập JSON để sao lưu hoặc chuyển máy; xuất CSV lịch sử.
+- Trang chính: điểm KPI, còn thiếu bao nhiêu điểm, 7 bài học kèm tiến độ và hạn, việc làm gần đây.
+- Trang bài học: tích việc đã làm; chấm sản phẩm bằng 3 nút (Chưa có = 0, Tạm được = 2, Tốt = 4); bài bấm giờ (Không đạt = 0, Đạt 1 phần = 60, Đạt hết = 100); ô vi phạm quy tắc (tối đa 60 điểm).
+- Điểm bài học = 0,4 × việc đã làm + 0,4 × sản phẩm + 0,2 × bấm giờ; KPI tổng = trung bình có trọng số.
+- Mọi thay đổi được ghi vào nhật ký kèm KPI lúc đó (lưu trong file sao lưu).
+- Nút Sao lưu / Khôi phục từ file JSON để chuyển máy.
 
 ## File
 
