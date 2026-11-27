@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KPI Lộ trình 5 tuần</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="inner">
+    <div class="brand">
+      <p class="eyebrow">Theo dõi KPI</p>
+      <h1 id="course-title">Lộ trình 5 tuần</h1>
+      <div class="who">
+        <label>Người học <input id="u-name" data-key="u-name" type="text" placeholder="Tên"></label>
+        <label>Ngày bắt đầu <input id="u-start" data-key="u-start" type="date"></label>
+      </div>
+    </div>
+    <div class="score-hero" id="score-hero" aria-live="polite"></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Các mục">
+  <div class="inner" id="tabs"></div>
+</nav>
+<main class="inner" id="view"></main>
+<footer class="inner foot">Dữ liệu lưu trong trình duyệt này. Vào <a href="#lich-su">Lịch sử</a> để xuất bản sao lưu.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
