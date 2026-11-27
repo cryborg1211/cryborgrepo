@@ -42,7 +42,7 @@ window.COURSE = {
         'Tìm kiếm, lưu trữ và thùng rác: tìm theo người gửi và ngày; thùng rác tự xóa sau 30 ngày, khôi phục trước hạn',
         'Nhận diện mail giả: kiểm người gửi thật, rê chuột xem link, nhận diện mail giả OTA và ngân hàng, báo cáo lừa đảo',
         'Calendar: nhận lời mời (Có, Không, đề xuất giờ khác), vào Google Meet, tạo lịch hẹn có Meet mời đối tác, nhắc trước 15 phút',
-        'Trello: board 4 cột, thẻ có hạn và người phụ trách; forward mail vào board; bật Calendar Power-Up',
+        'Trello: board 4 cột, thẻ có hạn và người phụ trách; forward mail vào board; xem lịch bằng Planner',
         'Nhờ Claude tóm một chuỗi mail dài (đã bỏ thông tin khách) thành đầu việc, chuyển thành thẻ Trello'
       ],
       criteria: [
