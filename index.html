@@ -10,7 +10,14 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main id="view" class="wrap"></main>
+<div class="mbar">
+  <button type="button" id="menu-btn" class="btn" aria-expanded="false" aria-controls="nav">☰ Mục lục</button>
+  <span id="mbar-title"></span>
+</div>
+<div class="layout">
+  <aside id="nav" class="side" aria-label="Mục lục"></aside>
+  <main id="view" class="wrap"></main>
+</div>
 <input type="file" id="import-file" accept="application/json,.json" hidden>
 <script src="data.js"></script>
 <script src="app.js"></script>

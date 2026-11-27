@@ -117,8 +117,56 @@
     return k > 0 ? { h: s.slice(0, k), d: s.slice(k + 1).trim() } : { h: s, d: '' };
   }
   function route() {
-    var h = (location.hash || '').replace('#', '').toUpperCase();
+    var raw = (location.hash || '').replace('#', '');
+    if (raw === 'huong-dan') return 'huong-dan';
+    var h = raw.toUpperCase();
     return byId(h) ? h : '';
+  }
+
+  // ---------- thanh bên ----------
+  function renderNav(t, cur) {
+    var marks = { ok: '✓ Xong', mid: 'Đang học', no: 'Quá hạn', idle: '' };
+    var html = '<div class="head">Lộ trình học</div>' +
+      '<a class="nav-item guide" href="#huong-dan"' + (cur === 'huong-dan' ? ' aria-current="page"' : '') + '>📖 Hướng dẫn</a>' +
+      '<a class="nav-item" href="#"' + (cur === '' ? ' aria-current="page"' : '') + '>🏠 Trang chính</a>' +
+      '<div class="grp">7 bài học</div>';
+    MODS.forEach(function (md) {
+      var s = status(md, t.per[md.id]);
+      html += '<a class="nav-item" href="#' + md.id.toLowerCase() + '"' + (cur === md.id ? ' aria-current="page"' : '') + '>' +
+        '<span>' + md.id + '. ' + esc(md.short || md.name) + '</span><span class="st ' + s.c + '">' + marks[s.c] + '</span></a>';
+    });
+    html += '<div class="kpi">Điểm KPI<b>' + r1(t.kpi) + ' / 100</b></div>';
+    document.getElementById('nav').innerHTML = html;
+    var title = cur === 'huong-dan' ? 'Hướng dẫn' : cur ? cur + '. ' + (byId(cur).short || byId(cur).name) : 'Trang chính';
+    document.getElementById('mbar-title').textContent = title;
+  }
+
+  // ---------- trang hướng dẫn ----------
+  function viewGuide() {
+    var html = '<div class="guide"><h1>Hướng dẫn sử dụng</h1>' +
+      '<p class="hint" style="margin:0 0 18px">Trang này giúp theo dõi việc học trong 5 tuần và tự tính điểm KPI. Không cần đăng nhập.</p>' +
+      '<h2 class="sec">Dùng trong 4 bước</h2><ol class="big-steps">' +
+      '<li><span class="n">1</span><div><b>Chọn ngày bắt đầu học</b><span>Ở trang chính, khung màu xanh. Trang sẽ tự tính hạn chót cho từng bài.</span></div></li>' +
+      '<li><span class="n">2</span><div><b>Mở bài học đang học</b><span>Bấm tên bài ở thanh bên trái (trên điện thoại: nút ☰ Mục lục).</span></div></li>' +
+      '<li><span class="n">3</span><div><b>Tích việc đã làm, chấm sản phẩm, chấm bài bấm giờ</b><span>Điểm tự cập nhật ngay, không cần bấm lưu.</span></div></li>' +
+      '<li><span class="n">4</span><div><b>Mỗi tuần bấm “Sao lưu”</b><span>Ở cuối trang chính. Giữ file tải về để dùng khi đổi máy.</span></div></li></ol>' +
+      '<h2 class="sec">Điểm mỗi bài học gồm 3 phần</h2><div class="parts">' +
+      '<div class="box"><b>40%</b>Việc cần làm: tích đủ các việc.</div>' +
+      '<div class="box"><b>40%</b>Sản phẩm: Chưa có, Tạm được, hoặc Tốt.</div>' +
+      '<div class="box"><b>20%</b>Bấm giờ: Không đạt, Đạt 1 phần, hoặc Đạt hết.</div></div>' +
+      '<h2 class="sec">Khi nào được tính Đạt</h2><div class="box"><ul class="simple">' +
+      '<li>Điểm KPI tổng từ 75 trở lên.</li>' +
+      '<li>Mọi bài học từ 60 điểm trở lên.</li>' +
+      '<li>Bài M1 (Drive và bảo mật) và M7 (Capstone) từ 75 điểm.</li>' +
+      '<li>Không vi phạm quy tắc an toàn dữ liệu. Có vi phạm thì bài đó tối đa 60 điểm.</li></ul></div>' +
+      '<h2 class="sec">7 bài học</h2><div class="box"><ul class="simple">' +
+      MODS.map(function (md) {
+        var w = md.weeks.length > 1 ? 'tuần ' + md.weeks[0] + '–' + md.weeks[md.weeks.length - 1] : 'tuần ' + md.weeks[0];
+        return '<li><b>' + md.id + '. ' + esc(md.name) + '</b>: ' + md.hours + ' giờ, ' + w + '.</li>';
+      }).join('') + '</ul></div>' +
+      '<h2 class="sec">Dữ liệu lưu ở đâu</h2><div class="box"><p style="margin:0">Trong chính trình duyệt đang dùng, không gửi đi đâu. Mở trên máy khác sẽ thấy trống: dùng nút “Khôi phục từ file” với file đã sao lưu.</p></div>' +
+      '<p style="margin-top:24px"><a class="btn main" href="#">Bắt đầu: về trang chính</a></p></div>';
+    return html;
   }
 
   // ---------- trang chính ----------
@@ -144,12 +192,6 @@
         '<span class="tag ' + s.c + '">' + s.t + '</span></a>';
     });
     html += '</div>';
-
-    html += '<h2 class="sec">Cách dùng</h2><div class="box"><ol class="steps">' +
-      '<li>Chọn ngày bắt đầu học ở khung trên cùng.</li>' +
-      '<li>Bấm vào bài học, làm xong việc nào thì tích việc đó.</li>' +
-      '<li>Chấm sản phẩm và bài bấm giờ khi đã làm.</li>' +
-      '<li>Mỗi tuần bấm “Sao lưu” để giữ dữ liệu.</li></ol></div>';
 
     var recent = S.history.slice(-8).reverse();
     html += '<h2 class="sec">Việc làm gần đây</h2><div class="box">' +
@@ -213,7 +255,8 @@
     var focusAct = null, el = document.activeElement;
     if (el && el.getAttribute) focusAct = [el.getAttribute('data-act'), el.getAttribute('data-m'), el.getAttribute('data-i'), el.getAttribute('data-v')];
     var t = totals(), cur = route();
-    document.getElementById('view').innerHTML = cur ? viewModule(byId(cur), t) : viewHome(t);
+    renderNav(t, cur);
+    document.getElementById('view').innerHTML = cur === 'huong-dan' ? viewGuide() : cur ? viewModule(byId(cur), t) : viewHome(t);
     document.title = 'Điểm KPI ' + r1(t.kpi) + ' · Lộ trình học';
     if (focusAct && focusAct[0]) {
       var sel = '[data-act="' + focusAct[0] + '"]' + (focusAct[1] ? '[data-m="' + focusAct[1] + '"]' : '') + (focusAct[2] ? '[data-i="' + focusAct[2] + '"]' : '') + (focusAct[3] != null ? '[data-v="' + focusAct[3] + '"]' : '');
@@ -289,6 +332,15 @@
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 0);
   }
 
-  window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
+  function setMenu(open) {
+    document.getElementById('nav').classList.toggle('open', open);
+    document.getElementById('menu-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  document.getElementById('menu-btn').addEventListener('click', function () {
+    setMenu(!document.getElementById('nav').classList.contains('open'));
+  });
+
+  window.addEventListener('hashchange', function () { setMenu(false); render(); window.scrollTo(0, 0); });
+  if (!location.hash && S.history.length === 0) location.replace('#huong-dan');
   render();
 })();

@@ -7,7 +7,7 @@ window.COURSE = {
   moduleMin: 60,
   modules: [
     {
-      id: 'M1', name: 'Drive và bảo mật', weight: 20, hours: 4, weeks: [1], min: 75,
+      id: 'M1', name: 'Drive và bảo mật', short: 'Drive và bảo mật', weight: 20, hours: 4, weeks: [1], min: 75,
       intro: 'Học đầu tiên. Tài khoản Google dùng chung cho Drive, Gmail, Calendar và connector Claude, nên khóa tài khoản trước, rồi phân vùng, rồi bảo mật từng file, cuối cùng Docs và Sheets cơ bản.',
       tips: [
         'Bật xác minh 2 bước ngay trong buổi học, đừng để về nhà.',
@@ -30,7 +30,7 @@ window.COURSE = {
       timed: { text: 'Tìm đúng 3 file và chuyển quyền 1 file từ “bất kỳ ai có link” về “Bị hạn chế” có ngày hết hạn', minutes: 5 }
     },
     {
-      id: 'M2', name: 'Mail, Calendar, Trello', weight: 5, hours: 3, weeks: [1], min: 60,
+      id: 'M2', name: 'Mail, Calendar, Trello', short: 'Mail, lịch, Trello', weight: 5, hours: 3, weeks: [1], min: 60,
       intro: 'Học sau Drive vì gửi file qua mail dùng lại phần quyền file của M1. Trello học cuối vì nhận mail forward để thành thẻ có hạn. Nhãn và bộ lọc Gmail do HR lo.',
       tips: [
         'Gửi file bằng link Drive thay vì đính kèm, chọn đúng quyền trước khi gửi.',
@@ -54,7 +54,7 @@ window.COURSE = {
       timed: { text: 'Forward 3 mail vào Trello thành thẻ có hạn và trả lời 1 lời mời họp', minutes: 10 }
     },
     {
-      id: 'M3', name: 'Claude nghiên cứu thị trường và pháp lý', weight: 15, hours: 5, weeks: [2], min: 60,
+      id: 'M3', name: 'Claude nghiên cứu thị trường và pháp lý', short: 'Claude nghiên cứu', weight: 15, hours: 5, weeks: [2], min: 60,
       intro: 'Claude tìm nhanh, người kiểm. Mọi số liệu và điều luật Claude đưa ra phải có link nguồn và được tự mở kiểm trước khi dùng.',
       tips: [
         'Đánh dấu từng thông tin: Đã kiểm, Chưa kiểm, Không tìm thấy. Mục Không tìm thấy thì bỏ.',
@@ -77,7 +77,7 @@ window.COURSE = {
       timed: { text: 'Câu hỏi pháp lý mới: danh sách văn bản có link gốc, sai tối đa 1 mục', minutes: 20 }
     },
     {
-      id: 'M4', name: 'Làm chủ Claude: prompt, cá nhân hóa, skill, agent', weight: 10, hours: 7, weeks: [2, 3], min: 60,
+      id: 'M4', name: 'Làm chủ Claude: prompt, cá nhân hóa, skill, agent', short: 'Làm chủ Claude', weight: 10, hours: 7, weeks: [2, 3], min: 60,
       intro: 'Giao việc cho Claude để kết quả ổn định, lặp lại được và an toàn. Dùng Claude Pro: có Projects, skill và connector; một số tính năng agent có thể không có trên Pro, kiểm trực tiếp trên tài khoản.',
       tips: [
         'Prompt đủ 5 phần: vai trò, bối cảnh, nhiệm vụ, định dạng đầu ra, ràng buộc.',
@@ -101,7 +101,7 @@ window.COURSE = {
       timed: { text: 'Gom 20 đánh giá của khách thành 5 chủ đề, kết quả dùng được', minutes: 15 }
     },
     {
-      id: 'M5', name: 'Thu thập dữ liệu và làm sạch, không code', weight: 15, hours: 6, weeks: [3, 4], min: 60,
+      id: 'M5', name: 'Thu thập dữ liệu và làm sạch, không code', short: 'Thu thập dữ liệu', weight: 15, hours: 6, weeks: [3, 4], min: 60,
       intro: 'Nguồn phải đạt 3 điều: được phép, uy tín, ổn định. Booking.com, Agoda, Traveloka, Tripadvisor, Google thường cấm thu thập tự động: chỉ dùng đường chính thức hoặc xem và nhập tay.',
       tips: [
         'Thứ tự ưu tiên: xuất chính thức, rồi công thức Sheets, rồi Claude thu thập hộ.',
@@ -125,7 +125,7 @@ window.COURSE = {
       timed: { text: 'Chạy lại quy trình và cập nhật dữ liệu mới từ thô đến sạch', minutes: 20 }
     },
     {
-      id: 'M6', name: 'Dashboard cho Ban Giám đốc', weight: 25, hours: 6, weeks: [4, 5], min: 60,
+      id: 'M6', name: 'Dashboard cho Ban Giám đốc', short: 'Dashboard', weight: 25, hours: 6, weeks: [4, 5], min: 60,
       intro: 'Google Sheets là bản gốc và nơi dựng dashboard. Claude và Excel chỉ đọc hoặc nhận bản xuất, không sửa ngược.',
       tips: [
         'Mỗi biểu đồ phải trả lời một câu hỏi ra quyết định.',
@@ -149,7 +149,7 @@ window.COURSE = {
       timed: { text: 'Thêm một chỉ số mới vào dashboard và kiểm lại số', minutes: 20 }
     },
     {
-      id: 'M7', name: 'Capstone: báo cáo thị trường và giá', weight: 10, hours: 4, weeks: [5], min: 75,
+      id: 'M7', name: 'Capstone: báo cáo thị trường và giá', short: 'Capstone', weight: 10, hours: 4, weeks: [5], min: 75,
       intro: 'Chạy trọn chuỗi cho một câu hỏi thật, ví dụ có nên tăng giá cuối tuần tháng sau không.',
       tips: [
         'Mỗi ý trong khuyến nghị có số liệu và link nguồn.',

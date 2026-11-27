@@ -12,7 +12,42 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 h1, h2, h3 { margin: 0; line-height: 1.25; }
 button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 4px solid #e0a020; outline-offset: 3px; }
-.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 20px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); }
+.wrap { max-width: 760px; width: 100%; margin: 0 auto; min-width: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 20px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); }
+
+/* thanh bên */
+.layout { display: grid; grid-template-columns: 290px 1fr; min-height: 100vh; }
+.side { background: #ffffff; border-right: 2px solid var(--line); padding: calc(env(safe-area-inset-top, 0px) + 20px) 14px 24px max(14px, env(safe-area-inset-left, 0px)); position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.side .head { font-weight: 700; font-size: 1.1rem; color: var(--brand); padding: 0 8px 12px; }
+.side .grp { font-size: .85rem; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: .06em; padding: 16px 8px 6px; }
+.nav-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 8px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 1rem; }
+.nav-item:hover { background: #eef3f4; }
+.nav-item[aria-current="page"] { background: var(--brand); color: var(--brand-ink); }
+.nav-item.guide { border: 2px solid var(--brand); margin-bottom: 6px; }
+.nav-item .st { font-size: .85rem; font-weight: 700; flex: none; }
+.nav-item .st.ok { color: var(--ok); } .nav-item .st.mid { color: var(--mid); } .nav-item .st.no { color: var(--no); }
+.nav-item[aria-current="page"] .st { color: var(--brand-ink); }
+.side .kpi { margin: 18px 8px 0; padding: 12px; border-radius: 10px; background: var(--bg); font-size: .95rem; }
+.side .kpi b { font-size: 1.5rem; color: var(--brand); display: block; }
+.mbar { display: none; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .mbar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; background: #ffffff; border-bottom: 2px solid var(--line); padding: calc(env(safe-area-inset-top, 0px) + 8px) max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); }
+  .mbar span { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side { display: none; position: static; height: auto; border-right: 0; border-bottom: 2px solid var(--line); padding-top: 12px; }
+  .side.open { display: block; }
+}
+
+/* trang hướng dẫn */
+.guide h1 { font-size: 1.8rem; margin-bottom: 8px; }
+.guide .big-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.guide .big-steps li { display: flex; gap: 16px; align-items: flex-start; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.guide .big-steps .n { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+.guide .big-steps b { display: block; font-size: 1.1rem; }
+.guide .big-steps span { color: var(--soft); }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.parts .box b { display: block; font-size: 1.6rem; color: var(--brand); }
+.simple { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; font-size: 1.05rem; }
 
 /* điểm tổng */
 .hero { background: var(--brand); color: var(--brand-ink); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
