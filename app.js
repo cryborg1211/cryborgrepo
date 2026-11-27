@@ -119,6 +119,7 @@
   function route() {
     var raw = (location.hash || '').replace('#', '');
     if (raw === 'huong-dan') return 'huong-dan';
+    if (raw.indexOf('bg-') === 0) return raw;
     var h = raw.toUpperCase();
     return byId(h) ? h : '';
   }
@@ -128,8 +129,17 @@
     var marks = { ok: '✓ Xong', mid: 'Đang học', no: 'Quá hạn', idle: '' };
     var html = '<div class="head">Lộ trình học</div>' +
       '<a class="nav-item guide" href="#huong-dan"' + (cur === 'huong-dan' ? ' aria-current="page"' : '') + '>📖 Hướng dẫn</a>' +
-      '<a class="nav-item" href="#"' + (cur === '' ? ' aria-current="page"' : '') + '>🏠 Trang chính</a>' +
-      '<div class="grp">7 bài học</div>';
+      '<a class="nav-item" href="#"' + (cur === '' ? ' aria-current="page"' : '') + '>🏠 Trang chính</a>';
+    var L = window.LESSONS || [];
+    if (L.length) {
+      var curL = lessonRoute(cur);
+      html += '<div class="grp">Bài giảng</div>';
+      L.forEach(function (g) {
+        html += '<a class="nav-item" href="#bg-' + g.id + '"' + (curL && curL.g === g ? ' aria-current="page"' : '') + '>' +
+          '<span>' + esc(g.title) + '</span><span class="st">' + g.slides.length + ' trang</span></a>';
+      });
+    }
+    html += '<div class="grp">7 bài học</div>';
     MODS.forEach(function (md) {
       var s = status(md, t.per[md.id]);
       html += '<a class="nav-item" href="#' + md.id.toLowerCase() + '"' + (cur === md.id ? ' aria-current="page"' : '') + '>' +
@@ -137,8 +147,31 @@
     });
     html += '<div class="kpi">Điểm KPI<b>' + r1(t.kpi) + ' / 100</b></div>';
     document.getElementById('nav').innerHTML = html;
-    var title = cur === 'huong-dan' ? 'Hướng dẫn' : cur ? cur + '. ' + (byId(cur).short || byId(cur).name) : 'Trang chính';
+    var lr = lessonRoute(cur);
+    var title = lr ? lr.g.title : cur === 'huong-dan' ? 'Hướng dẫn' : cur ? cur + '. ' + (byId(cur).short || byId(cur).name) : 'Trang chính';
     document.getElementById('mbar-title').textContent = title;
+  }
+
+  // ---------- bài giảng ----------
+  function lessonRoute(cur) {
+    var m = /^bg-(.+?)(?:-(\d+))?$/.exec(cur || '');
+    if (!m) return null;
+    var g = (window.LESSONS || []).filter(function (x) { return x.id === m[1]; })[0];
+    if (!g) return null;
+    var i = Math.min(Math.max((+m[2] || 1) - 1, 0), g.slides.length - 1);
+    return { g: g, i: i };
+  }
+  function viewLesson(lr) {
+    var g = lr.g, i = lr.i, s = g.slides[i], n = g.slides.length;
+    var prev = i > 0 ? '#bg-' + g.id + '-' + i : '';
+    var next = i < n - 1 ? '#bg-' + g.id + '-' + (i + 2) : '';
+    var nav = '<div class="slide-nav">' +
+      (prev ? '<a class="btn" href="' + prev + '">← Trang trước</a>' : '<span></span>') +
+      '<span class="count">Trang ' + (i + 1) + ' / ' + n + '</span>' +
+      (next ? '<a class="btn main" href="' + next + '">Trang tiếp →</a>' : '<a class="btn main" href="#">Xong, về trang chính</a>') + '</div>';
+    return '<p class="lesson-title">' + esc(g.title) + '</p>' + nav +
+      '<article class="slide">' + s.html + '</article>' + nav +
+      (s.notes ? '<details class="rules"><summary>Lời giảng chi tiết</summary><p class="notes">' + esc(s.notes) + '</p></details>' : '');
   }
 
   // ---------- trang hướng dẫn ----------
@@ -212,6 +245,7 @@
     var html = '<a class="btn back" href="#">← Về trang chính</a>' +
       '<div class="mhead"><div class="code">Bài học ' + md.id + ' · ' + md.hours + ' giờ</div><h1>' + esc(md.name) + '</h1>' +
       '<p class="intro">' + esc(md.intro) + '</p></div>' +
+      lessonLinks(md.id) +
       '<div class="mscore"><b>' + r0(r.score) + '</b><span>/ 100 điểm bài này' + (md.min > C.moduleMin ? ' · cần từ ' + md.min : '') + '</span></div>';
 
     html += '<h2 class="sec">1. Việc cần làm</h2><p class="hint">Làm xong việc nào thì tích việc đó.</p>';
@@ -246,6 +280,14 @@
     html += '<p style="margin-top:28px"><a class="btn main" href="#">← Về trang chính</a></p>';
     return html;
   }
+  function lessonLinks(mid) {
+    var map = { M1: ['m1'], M2: ['m2', 'trello'] }, ids = map[mid] || [];
+    var L = (window.LESSONS || []).filter(function (g) { return ids.indexOf(g.id) >= 0; });
+    if (!L.length) return '';
+    return '<div class="btn-row" style="margin-top:12px">' + L.map(function (g) {
+      return '<a class="btn" href="#bg-' + g.id + '">📖 Xem bài giảng: ' + esc(g.title) + '</a>';
+    }).join('') + '</div>';
+  }
   function choice(mid, act, i, v, label, on, cls) {
     return '<button type="button" class="choice ' + cls + '" data-act="' + act + '" data-m="' + mid + '" data-i="' + i + '" data-v="' + v + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '</button>';
   }
@@ -256,7 +298,9 @@
     if (el && el.getAttribute) focusAct = [el.getAttribute('data-act'), el.getAttribute('data-m'), el.getAttribute('data-i'), el.getAttribute('data-v')];
     var t = totals(), cur = route();
     renderNav(t, cur);
-    document.getElementById('view').innerHTML = cur === 'huong-dan' ? viewGuide() : cur ? viewModule(byId(cur), t) : viewHome(t);
+    var lr = lessonRoute(cur);
+    document.getElementById('view').classList.toggle('wide', !!lr);
+    document.getElementById('view').innerHTML = lr ? viewLesson(lr) : cur === 'huong-dan' ? viewGuide() : (cur && byId(cur)) ? viewModule(byId(cur), t) : viewHome(t);
     document.title = 'Điểm KPI ' + r1(t.kpi) + ' · Lộ trình học';
     if (focusAct && focusAct[0]) {
       var sel = '[data-act="' + focusAct[0] + '"]' + (focusAct[1] ? '[data-m="' + focusAct[1] + '"]' : '') + (focusAct[2] ? '[data-i="' + focusAct[2] + '"]' : '') + (focusAct[3] != null ? '[data-v="' + focusAct[3] + '"]' : '');
@@ -341,6 +385,12 @@
   });
 
   window.addEventListener('hashchange', function () { setMenu(false); render(); window.scrollTo(0, 0); });
+  document.addEventListener('keydown', function (e) {
+    var lr = lessonRoute(route());
+    if (!lr || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ''))) return;
+    if (e.key === 'ArrowRight' && lr.i < lr.g.slides.length - 1) location.hash = 'bg-' + lr.g.id + '-' + (lr.i + 2);
+    if (e.key === 'ArrowLeft' && lr.i > 0) location.hash = 'bg-' + lr.g.id + '-' + lr.i;
+  });
   if (!location.hash && S.history.length === 0) location.replace('#huong-dan');
   render();
 })();

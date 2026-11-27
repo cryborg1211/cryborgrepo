@@ -126,6 +126,49 @@ details.rules ul { margin: 10px 0; padding-left: 1.2em; color: var(--soft); }
 .log .when { color: var(--soft); font-size: .88rem; display: block; }
 .notice { background: var(--mid-bg); color: var(--mid); border-radius: 12px; padding: 12px 16px; font-weight: 600; margin-bottom: 16px; }
 
+/* bài giảng */
+.wrap.wide { max-width: 1100px; }
+.lesson-title { font-weight: 700; color: var(--brand); margin: 0 0 10px; font-size: 1.05rem; }
+.slide-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 0; flex-wrap: wrap; }
+.slide-nav .count { font-weight: 700; color: var(--soft); }
+.slide { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px; }
+.slide p { margin: 0 0 6px; }
+.slide .head { margin-bottom: 16px; }
+.slide .eyebrow { font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: #8a5e17; font-weight: 700; margin: 0; }
+.slide h2 { font-size: 1.7rem; margin: 6px 0 0; }
+.slide h3 { font-size: 1.1rem; margin: 4px 0; }
+.slide .lesson, .slide .mod { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
+.slide .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.slide .col div:has(> img) { display: flex; gap: 10px; }
+.slide .col div:has(> img) img { width: 50%; }
+.slide .steps, .slide .list { font-size: 1.15rem; line-height: 1.5; padding-left: 1.5em; margin: 0; }
+.slide .steps li, .slide .list li { margin-bottom: 12px; }
+.slide img.shot { width: 100%; height: auto; border-radius: 12px; border: 2px solid var(--line); display: block; background: #1f1f1f; }
+.slide .tip { background: var(--mid-bg); border-radius: 12px; padding: 14px 18px; }
+.slide .tip.plain { background: #f5f5f0; border: 1px solid var(--line); }
+.slide .lbl, .slide .tag { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: #8a5a00; margin: 0 0 4px; }
+.slide .say { font-size: 1.1rem; }
+.slide .txt { color: var(--soft); }
+.slide .mono { font-family: Consolas, "Courier New", monospace; color: #8a5e17; overflow-wrap: anywhere; }
+.slide .folders .fold { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.slide .folders .fold .mono { width: 11em; flex: none; }
+.slide .tbl { width: 100%; border-collapse: collapse; font-size: 1.05rem; margin-bottom: 16px; }
+.slide .tbl th, .slide .tbl td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+.slide .tbl tr.hd { background: #eef3f4; }
+.slide .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.slide .metric { border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.slide .row { display: flex; gap: 12px; flex-wrap: wrap; }
+.slide .box { border-left: 5px solid var(--line); padding: 6px 0 6px 14px; margin-bottom: 10px; }
+.slide .box.gold { border-left-color: #8a5e17; }
+.slide .band { background: #f5f5f0; border-radius: 12px; padding: 12px 16px; margin-top: 14px; }
+.slide .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.slide .pill { border-radius: 999px; padding: 2px 12px; font-weight: 700; }
+.notes { white-space: pre-line; margin: 10px 0 0; color: var(--soft); }
+@media (max-width: 900px) {
+  .slide .lesson, .slide .mod { grid-template-columns: 1fr; }
+  .slide { padding: 16px; }
+}
+
 @media (max-width: 480px) {
   html { font-size: 18px; }
   .hero .score { font-size: 3.4rem; }
