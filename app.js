@@ -42,6 +42,92 @@
   }
   function byId(id) { for (var i = 0; i < MODS.length; i++) if (MODS[i].id === id) return MODS[i]; return null; }
 
+  // ---------- lưu lên GitHub (nhánh data, file progress.json) ----------
+  var GH = { owner: 'cryborg1211', repo: 'cryborgrepo', branch: 'data', path: 'progress.json' };
+  var TOKEN_KEY = 'kpi-gh-token';
+  var sync = { state: 'off', at: null, sha: null, timer: null, msg: '', loading: false, dirty: false };
+  function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+  function setToken(t) { try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch (e) { /* bỏ qua */ } }
+  function apiUrl() { return 'https://api.github.com/repos/' + GH.owner + '/' + GH.repo + '/contents/' + GH.path; }
+  function b64enc(s) { return btoa(unescape(encodeURIComponent(s))); }
+  function b64dec(s) { return decodeURIComponent(escape(atob(s.replace(/\n/g, '')))); }
+  function ghHeaders() { return { 'Authorization': 'Bearer ' + getToken(), 'Accept': 'application/vnd.github+json' }; }
+  function syncText() {
+    switch (sync.state) {
+      case 'saving': return '☁ Đang lưu…';
+      case 'pending': return '☁ Đang lưu…';
+      case 'loading': return '☁ Đang tải dữ liệu…';
+      case 'saved': return '☁ Đã lưu lên GitHub lúc ' + sync.at.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      case 'readonly': return '👁 Đang xem dữ liệu trên GitHub. Máy này chưa kết nối nên không lưu được.';
+      case 'error': return '⚠ Chưa lưu được: ' + sync.msg;
+      default: return '⚠ Máy này chưa kết nối GitHub. Điểm chỉ nằm trong máy này.';
+    }
+  }
+  function setSync(state, msg) {
+    sync.state = state; sync.msg = msg || '';
+    if (state === 'saved') sync.at = new Date();
+    document.querySelectorAll('.sync-status').forEach(function (el) { el.textContent = syncText(); el.className = 'sync-status ' + state; });
+  }
+  function loadRemote() {
+    var token = getToken();
+    sync.loading = true; sync.dirty = false;
+    setSync('loading');
+    var req = token
+      ? fetch(apiUrl() + '?ref=' + GH.branch + '&t=' + Date.now(), { headers: ghHeaders(), cache: 'no-store' })
+      : fetch('https://raw.githubusercontent.com/' + GH.owner + '/' + GH.repo + '/' + GH.branch + '/' + GH.path + '?t=' + Date.now(), { cache: 'no-store' });
+    return req.then(function (res) {
+      if (res.status === 401 || res.status === 403) throw new Error('mã kết nối sai hoặc đã hết hạn');
+      if (!res.ok) throw new Error('GitHub báo lỗi ' + res.status);
+      return res.json();
+    }).then(function (j) {
+      sync.loading = false;
+      var data = j;
+      if (token) { sync.sha = j.sha; data = JSON.parse(b64dec(j.content)); }
+      var valid = data && data.v === 1 && data.modules;
+      if (token && (sync.dirty || !valid)) { push(); return; }
+      if (valid) { S = normalize(data); save(); render(); }
+      setSync(token ? 'saved' : 'readonly');
+    }).catch(function (err) {
+      sync.loading = false;
+      setSync(token ? 'error' : 'off', err.message === 'Failed to fetch' ? 'mất mạng' : err.message);
+      if (token && sync.dirty) retryLater();
+    });
+  }
+  function schedulePush() {
+    if (!getToken()) { setSync('off'); return; }
+    if (sync.loading) { sync.dirty = true; return; }
+    clearTimeout(sync.timer);
+    setSync('pending');
+    sync.timer = setTimeout(function () { push(); }, 1200);
+  }
+  function push(retried, keepalive) {
+    clearTimeout(sync.timer); sync.timer = null;
+    if (!getToken()) return null;
+    setSync('saving');
+    var body = { message: 'Cập nhật KPI', content: b64enc(JSON.stringify(S)), branch: GH.branch };
+    if (sync.sha) body.sha = sync.sha;
+    return fetch(apiUrl(), { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(body), keepalive: !!keepalive }).then(function (res) {
+      if ((res.status === 409 || res.status === 422) && !retried) {
+        return fetch(apiUrl() + '?ref=' + GH.branch + '&t=' + Date.now(), { headers: ghHeaders(), cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) { sync.sha = j ? j.sha : null; return push(true); });
+      }
+      if (res.status === 401 || res.status === 403) throw new Error('mã kết nối sai hoặc đã hết hạn');
+      if (!res.ok) throw new Error('GitHub báo lỗi ' + res.status);
+      return res.json().then(function (j) { sync.sha = j.content.sha; setSync('saved'); });
+    }).catch(function (err) {
+      setSync('error', err.message === 'Failed to fetch' ? 'mất mạng, sẽ tự thử lại' : err.message);
+      retryLater();
+    });
+  }
+  function retryLater() {
+    clearTimeout(sync.timer);
+    sync.timer = setTimeout(function () { if (getToken()) push(); }, 15000);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden' && sync.timer && sync.state === 'pending') push(false, true);
+  });
+
   // ---------- tính điểm ----------
   function modScore(md) {
     var st = S.modules[md.id], n = md.exercises.length, done = 0;
@@ -105,6 +191,7 @@
     if (justDone) log(mid, 'Hoàn thành ' + mid);
     save();
     render();
+    schedulePush();
   }
 
   function esc(s) {
@@ -145,7 +232,7 @@
       html += '<a class="nav-item" href="#' + md.id.toLowerCase() + '"' + (cur === md.id ? ' aria-current="page"' : '') + '>' +
         '<span>' + md.id + '. ' + esc(md.short || md.name) + '</span><span class="st ' + s.c + '">' + marks[s.c] + '</span></a>';
     });
-    html += '<div class="kpi">Điểm KPI<b>' + r1(t.kpi) + ' / 100</b></div>';
+    html += '<div class="kpi">Điểm KPI<b>' + r1(t.kpi) + ' / 100</b><p class="sync-status ' + sync.state + '">' + esc(syncText()) + '</p></div>';
     document.getElementById('nav').innerHTML = html;
     var lr = lessonRoute(cur);
     var title = lr ? lr.g.title : cur === 'huong-dan' ? 'Hướng dẫn' : cur ? cur + '. ' + (byId(cur).short || byId(cur).name) : 'Trang chính';
@@ -181,8 +268,9 @@
       '<h2 class="sec">Dùng trong 4 bước</h2><ol class="big-steps">' +
       '<li><span class="n">1</span><div><b>Chọn ngày bắt đầu học</b><span>Ở trang chính, khung màu xanh. Trang sẽ tự tính hạn chót cho từng bài.</span></div></li>' +
       '<li><span class="n">2</span><div><b>Mở bài học đang học</b><span>Bấm tên bài ở thanh bên trái (trên điện thoại: nút ☰ Mục lục).</span></div></li>' +
-      '<li><span class="n">3</span><div><b>Tích việc đã làm, chấm sản phẩm, chấm bài bấm giờ</b><span>Điểm tự cập nhật ngay, không cần bấm lưu.</span></div></li>' +
-      '<li><span class="n">4</span><div><b>Mỗi tuần bấm “Sao lưu”</b><span>Ở cuối trang chính. Giữ file tải về để dùng khi đổi máy.</span></div></li></ol>' +
+      '<li><span class="n">3</span><div><b>Tích việc đã làm, chấm sản phẩm, chấm bài bấm giờ</b><span>Điểm tự cập nhật ngay.</span></div></li>' +
+      '<li><span class="n">4</span><div><b>Không cần bấm lưu</b><span>Mỗi lần tích là tự lưu lên GitHub. Dòng “☁ Đã lưu lúc…” ở thanh bên cho biết đã lưu xong.</span></div></li></ol>' +
+      '<h2 class="sec">Xem bài giảng</h2><div class="box"><p style="margin:0">Thanh bên trái, mục <b>Bài giảng</b>: chọn phần cần học, bấm <b>Trang tiếp</b> để đi từng bước. Trong mỗi bài học M1, M2 cũng có nút <b>📖 Xem bài giảng</b>.</p></div>' +
       '<h2 class="sec">Điểm mỗi bài học gồm 3 phần</h2><div class="parts">' +
       '<div class="box"><b>40%</b>Việc cần làm: tích đủ các việc.</div>' +
       '<div class="box"><b>40%</b>Sản phẩm: Chưa có, Tạm được, hoặc Tốt.</div>' +
@@ -197,7 +285,19 @@
         var w = md.weeks.length > 1 ? 'tuần ' + md.weeks[0] + '–' + md.weeks[md.weeks.length - 1] : 'tuần ' + md.weeks[0];
         return '<li><b>' + md.id + '. ' + esc(md.name) + '</b>: ' + md.hours + ' giờ, ' + w + '.</li>';
       }).join('') + '</ul></div>' +
-      '<h2 class="sec">Dữ liệu lưu ở đâu</h2><div class="box"><p style="margin:0">Trong chính trình duyệt đang dùng, không gửi đi đâu. Mở trên máy khác sẽ thấy trống: dùng nút “Khôi phục từ file” với file đã sao lưu.</p></div>' +
+      '<h2 class="sec">Dữ liệu lưu ở đâu</h2><div class="box"><p style="margin:0">Trên GitHub, trong file <b>progress.json</b> ở nhánh <b>data</b> của kho cryborgrepo. Mỗi lần tích, trang tự lưu lên đó. Mở trên máy hay điện thoại khác cũng thấy cùng điểm. Repo đang để công khai nên ai có link cũng xem được điểm.</p>' +
+      '<p class="sync-status ' + sync.state + '" style="margin:10px 0 0">' + esc(syncText()) + '</p></div>' +
+      '<h2 class="sec" id="ket-noi">Kết nối GitHub (người cài đặt làm 1 lần cho mỗi máy)</h2><div class="box">' +
+      '<p style="margin:0 0 10px">Máy chưa kết nối thì vẫn xem được điểm nhưng không lưu được. Cách lấy mã kết nối:</p><ol class="simple">' +
+      '<li>Đăng nhập GitHub bằng tài khoản chủ kho, mở <b>github.com/settings/personal-access-tokens/new</b>.</li>' +
+      '<li><b>Token name</b>: KPI web. <b>Expiration</b>: chọn thời hạn, ví dụ 1 năm.</li>' +
+      '<li><b>Repository access</b>: Only select repositories, chọn <b>cryborgrepo</b>.</li>' +
+      '<li><b>Permissions › Repository permissions › Contents</b>: chọn <b>Read and write</b>.</li>' +
+      '<li>Bấm <b>Generate token</b>, sao chép mã, dán vào ô dưới, bấm <b>Kết nối</b>.</li></ol>' +
+      '<div class="btn-row" style="margin-top:12px;align-items:center"><input type="password" id="gh-token" autocomplete="off" placeholder="Dán mã kết nối" aria-label="Mã kết nối GitHub" style="flex:1 1 260px;min-height:52px;font-size:1rem;padding:8px 12px;border:2px solid var(--line);border-radius:10px">' +
+      '<button type="button" class="btn main" data-act="gh-connect">Kết nối</button>' +
+      (getToken() ? '<button type="button" class="btn" data-act="gh-disconnect">Ngắt kết nối máy này</button>' : '') + '</div>' +
+      '<p class="hint" style="margin:10px 0 0">Mã này cho phép ghi vào kho: không gửi cho ai, chỉ dán ở máy dùng để chấm điểm. Mã được giữ trong trình duyệt của máy đó.</p></div>' +
       '<p style="margin-top:24px"><a class="btn main" href="#">Bắt đầu: về trang chính</a></p></div>';
     return html;
   }
@@ -209,7 +309,6 @@
       : t.kpi >= C.passKpi ? 'Đủ điểm, nhưng còn bài học chưa đủ điểm tối thiểu.'
       : 'Cần ' + C.passKpi + ' điểm để đạt. Còn thiếu ' + r1(gap) + ' điểm.';
     var html = '';
-    if (!storageOk) html += '<p class="notice">Máy đang chặn lưu dữ liệu. Hãy bấm “Sao lưu” trước khi đóng trang.</p>';
     html += '<section class="hero"><div class="label">Điểm KPI của bạn</div>' +
       '<div class="score">' + r1(t.kpi) + '<small> / 100</small></div>' +
       '<div class="msg">' + esc(msg) + '</div>' +
@@ -232,9 +331,9 @@
         return '<li><span class="when">' + esc(fmtTime(h.t)) + '</span>' + (h.m ? h.m + ': ' : '') + esc(h.text) + '</li>';
       }).join('') + '</ul>' : '<p style="margin:0">Chưa có gì. Bấm vào một bài học để bắt đầu.</p>') + '</div>';
 
-    html += '<h2 class="sec">Giữ dữ liệu</h2><p class="hint">Dữ liệu nằm trong máy này. Sao lưu để không bị mất khi đổi máy.</p>' +
-      '<div class="btn-row"><button type="button" class="btn main" data-act="export">Sao lưu</button>' +
-      '<button type="button" class="btn" data-act="import">Khôi phục từ file</button></div>' +
+    html += '<h2 class="sec">Lưu dữ liệu</h2><div class="box"><p class="sync-status ' + sync.state + '" style="margin:0">' + esc(syncText()) + '</p>' +
+      (getToken() ? '<p class="hint" style="margin:6px 0 0">Mỗi lần tích là tự lưu, không cần bấm gì.</p>'
+        : '<p class="hint" style="margin:6px 0 0">Người cài đặt vào <a href="#huong-dan">Hướng dẫn</a>, phần Kết nối GitHub, để bật tự lưu cho máy này.</p>') + '</div>' +
       '<p><button type="button" class="link-danger" data-act="reset">Xóa hết dữ liệu</button></p>';
     return html;
   }
@@ -317,7 +416,6 @@
       commit(null, 'Đặt ngày bắt đầu học');
       return;
     }
-    if (el.id === 'import-file') { importFile(el); return; }
     var act = el.getAttribute('data-act'), mid = el.getAttribute('data-m'), i = +el.getAttribute('data-i');
     if (act === 'a') {
       var st = S.modules[mid], it = st.a[i] || {};
@@ -343,38 +441,19 @@
       if (S.modules[mid].c.v === v) return;
       S.modules[mid].c.v = v;
       commit(mid, 'Bài bấm giờ: ' + btn.textContent);
-    } else if (act === 'export') {
-      download('sao-luu-kpi-' + today() + '.json', JSON.stringify(S, null, 2));
-    } else if (act === 'import') {
-      document.getElementById('import-file').click();
     } else if (act === 'reset') {
-      if (window.confirm('Xóa hết điểm và nhật ký trong máy này? Nếu chưa sao lưu thì không lấy lại được.')) {
-        S = blank(); log(null, 'Xóa hết dữ liệu'); save(); render();
+      if (window.confirm('Xóa hết điểm và nhật ký? Dữ liệu trên GitHub cũng bị xóa theo.')) {
+        S = blank(); log(null, 'Xóa hết dữ liệu'); save(); render(); schedulePush();
       }
+    } else if (act === 'gh-connect') {
+      var inp = document.getElementById('gh-token'), tok = inp ? inp.value.trim() : '';
+      if (!tok) { window.alert('Hãy dán mã kết nối vào ô trước.'); return; }
+      setToken(tok); inp.value = '';
+      render(); loadRemote();
+    } else if (act === 'gh-disconnect') {
+      setToken(''); sync.sha = null; render(); loadRemote();
     }
   });
-
-  function importFile(input) {
-    var f = input.files && input.files[0];
-    if (!f) return;
-    var reader = new FileReader();
-    reader.onload = function () {
-      var data;
-      try { data = JSON.parse(reader.result); } catch (err) { window.alert('File này không đọc được.'); return; }
-      if (!data || data.v !== 1 || !data.modules) { window.alert('Đây không phải file sao lưu của trang này.'); return; }
-      if (!window.confirm('Thay dữ liệu hiện tại bằng file sao lưu?')) return;
-      S = normalize(data); log(null, 'Khôi phục từ file sao lưu'); save(); render();
-    };
-    reader.readAsText(f);
-    input.value = '';
-  }
-  function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function download(name, text) {
-    var url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }));
-    var a = document.createElement('a');
-    a.href = url; a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 0);
-  }
 
   function setMenu(open) {
     document.getElementById('nav').classList.toggle('open', open);
@@ -393,4 +472,5 @@
   });
   if (!location.hash && S.history.length === 0) location.replace('#huong-dan');
   render();
+  loadRemote();
 })();

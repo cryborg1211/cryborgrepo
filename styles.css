@@ -126,6 +126,12 @@ details.rules ul { margin: 10px 0; padding-left: 1.2em; color: var(--soft); }
 .log .when { color: var(--soft); font-size: .88rem; display: block; }
 .notice { background: var(--mid-bg); color: var(--mid); border-radius: 12px; padding: 12px 16px; font-weight: 600; margin-bottom: 16px; }
 
+/* trạng thái lưu */
+.sync-status { font-size: .9rem; font-weight: 600; color: var(--soft); margin: 8px 0 0; }
+.sync-status.saved { color: var(--ok); }
+.sync-status.error, .sync-status.off { color: var(--no); }
+.sync-status.readonly { color: var(--mid); }
+
 /* bài giảng */
 .wrap.wide { max-width: 1100px; }
 .lesson-title { font-weight: 700; color: var(--brand); margin: 0 0 10px; font-size: 1.05rem; }
