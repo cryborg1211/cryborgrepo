@@ -40,13 +40,13 @@ window.COURSE = {
       exercises: [
         'Gmail cơ bản: gửi, trả lời, chuyển tiếp, CC và BCC; gửi file bằng link Drive đúng quyền',
         'Tìm kiếm, lưu trữ và thùng rác: tìm theo người gửi; lưu trữ thư đã xong; lấy lại thư trong thùng rác',
-        'Nhận diện mail giả: kiểm người gửi thật, rê chuột xem link, nhận diện mail giả OTA và ngân hàng, báo cáo lừa đảo',
+        'Nhận diện mail giả và link độc: kiểm người gửi thật; đọc tên miền trước dấu / đầu tiên; nhận ra chữ giả, đuôi lạ, link rút gọn; file lạ, mã QR, trang xin quyền; báo cáo lừa đảo',
         'Calendar: nhận lời mời (Chấp nhận, Có thể, Không), vào Google Meet; tự tạo lịch hẹn có Meet mời đối tác, nhắc trước 15 phút',
         'Trello: mở bảng, thêm thẻ, đặt người và hạn, kéo thẻ; Cc thư vào Inbox Trello rồi kéo vào bảng; xem lịch Planner'
       ],
       criteria: [
         'Gửi 3 file bằng link Drive đúng quyền',
-        'Nhận diện đúng 5/5 mail mẫu thật hoặc giả',
+        'Nhận diện đúng 5/5 mail mẫu và 5/5 link mẫu thật hoặc giả',
         'Trả lời đúng 1 lời mời và tạo 1 lịch hẹn Meet có nhắc',
         'Từ 90% thẻ Trello có hạn và người phụ trách, có thẻ tạo từ thư Cc vào Trello'
       ],
@@ -89,7 +89,8 @@ window.COURSE = {
         'Cá nhân hóa: hướng dẫn cá nhân trong cài đặt, 1 Project có hướng dẫn và file tham chiếu',
         'Đóng gói một việc lặp lại (báo cáo giá hằng tuần) thành skill; chạy 3 lần',
         'Giao Claude việc nhiều bước qua connector, có điểm người duyệt',
-        'Ghi lại việc đã giao cho Claude; đối chiếu 5 kết quả với dữ liệu gốc'
+        'Ghi lại việc đã giao cho Claude; đối chiếu 5 kết quả với dữ liệu gốc',
+        'Skill kiểm tra link, thư, file nghi ngờ: dán link (không bấm) hoặc nội dung thư; Claude chỉ ra dấu hiệu lừa đảo, đánh cắp dữ liệu hay quyền truy cập, kết luận và cách xử lý'
       ],
       criteria: [
         'Prompt đủ 5 phần và cho kết quả dùng được',
