@@ -15,7 +15,7 @@ window.COURSE = {
         'File Hạn chế (khách, hợp đồng, lương) không bao giờ để “bất kỳ ai có link”.'
       ],
       exercises: [
-        'Bảo mật tài khoản: bật xác minh 2 bước, chạy Kiểm tra bảo mật của Google, gỡ thiết bị và ứng dụng lạ; trên Claude Pro tắt mục cho phép dùng dữ liệu để cải thiện mô hình',
+        'Bảo mật tài khoản: vào từ ảnh đại diện Gmail, bật xác minh 2 bước, dọn thiết bị và ứng dụng lạ; trên Claude Pro tắt mục cho phép dùng dữ liệu để cải thiện mô hình',
         'Phân vùng: Drive của tôi và Drive dùng chung; dựng 7 thư mục 00 đến 99; đặt tên NGAY_Nguon_NoiDung_vN',
         'Quyền từng file: phân loại Công khai, Nội bộ, Hạn chế; chia sẻ “Hạn chế”, đúng vai trò, chặn tải; rà quyền 10 file',
         'Docs và Sheets: lấy lại bản cũ bằng nhật ký phiên bản; góp ý bằng Đề xuất và Nhận xét; duyệt, chấp nhận hoặc từ chối góp ý',
