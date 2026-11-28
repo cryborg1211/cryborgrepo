@@ -17,41 +17,40 @@ window.COURSE = {
       exercises: [
         'Bảo mật tài khoản: bật xác minh 2 bước, chạy Kiểm tra bảo mật của Google, gỡ thiết bị và ứng dụng lạ; trên Claude Pro tắt mục cho phép dùng dữ liệu để cải thiện mô hình',
         'Phân vùng: Drive của tôi và Drive dùng chung; dựng 7 thư mục 00 đến 99; đặt tên NGAY_Nguon_NoiDung_vN',
-        'Bảo mật từng file: phân loại Công khai, Nội bộ, Hạn chế; “Bị hạn chế”, đúng vai trò, ngày hết hạn, chặn tải; rà quyền 10 file',
-        'Docs và Sheets cơ bản: phiên bản và khôi phục, nhận xét, lọc, sắp xếp, SUM; lập nhật ký nguồn dữ liệu bằng Sheets',
+        'Quyền từng file: phân loại Công khai, Nội bộ, Hạn chế; chia sẻ “Hạn chế”, đúng vai trò, chặn tải; rà quyền 10 file',
+        'Docs và Sheets: lấy lại bản cũ bằng nhật ký phiên bản; góp ý bằng Đề xuất và Nhận xét; duyệt, chấp nhận hoặc từ chối góp ý',
         'Dùng thật ít nhất 3 ngày: file mới lưu đúng thư mục và đúng tên'
       ],
       criteria: [
         'Tài khoản bật xác minh 2 bước, không còn ứng dụng lạ có quyền Drive',
         'Thư mục chuẩn, từ 90% file mới đúng tên',
-        'Không file Hạn chế nào để “bất kỳ ai có link”, file quan trọng có ngày hết hạn quyền',
-        'Nhật ký nguồn dữ liệu có trong Sheets, khôi phục được bản cũ của một file'
+        'Không file Hạn chế nào để “bất kỳ ai có link”; người ngoài chỉ có quyền Người xem',
+        'Khôi phục được bản cũ của một file; góp ý bằng Đề xuất và duyệt góp ý đúng cách'
       ],
-      timed: { text: 'Tìm đúng 3 file và chuyển quyền 1 file từ “bất kỳ ai có link” về “Bị hạn chế” có ngày hết hạn', minutes: 5 }
+      timed: { text: 'Tìm đúng 3 file và chuyển quyền 1 file từ “bất kỳ ai có link” về “Hạn chế”', minutes: 5 }
     },
     {
       id: 'M2', name: 'Mail, Calendar, Trello', short: 'Mail, lịch, Trello', weight: 5, hours: 3, weeks: [1], min: 60,
-      intro: 'Học sau Drive vì gửi file qua mail dùng lại phần quyền file của M1. Trello học cuối vì nhận mail forward để thành thẻ có hạn. Nhãn và bộ lọc Gmail do HR lo.',
+      intro: 'Học sau Drive vì gửi file qua mail dùng lại phần quyền file của M1. Trello học cuối vì thư Cc vào Trello sẽ thành thẻ để kéo vào bảng. Nhãn và bộ lọc Gmail do HR lo.',
       tips: [
         'Gửi file bằng link Drive thay vì đính kèm, chọn đúng quyền trước khi gửi.',
         'Mail đòi đăng nhập extranet hay xác nhận thanh toán: không bấm link, tự vào bằng địa chỉ đã lưu.',
-        'Mỗi board Trello có một địa chỉ email riêng (menu board › Email-to-board).'
+        'Lưu địa chỉ Inbox Trello vào danh bạ Gmail tên “Trello Inbox” để Cc cho nhanh.'
       ],
       exercises: [
         'Gmail cơ bản: gửi, trả lời, chuyển tiếp, CC và BCC; gửi file bằng link Drive đúng quyền',
-        'Tìm kiếm, lưu trữ và thùng rác: tìm theo người gửi và ngày; thùng rác tự xóa sau 30 ngày, khôi phục trước hạn',
+        'Tìm kiếm, lưu trữ và thùng rác: tìm theo người gửi; lưu trữ thư đã xong; lấy lại thư trong thùng rác',
         'Nhận diện mail giả: kiểm người gửi thật, rê chuột xem link, nhận diện mail giả OTA và ngân hàng, báo cáo lừa đảo',
-        'Calendar: nhận lời mời (Có, Không, đề xuất giờ khác), vào Google Meet, tạo lịch hẹn có Meet mời đối tác, nhắc trước 15 phút',
-        'Trello: board 4 cột, thẻ có hạn và người phụ trách; forward mail vào board; xem lịch bằng Planner',
-        'Nhờ Claude tóm một chuỗi mail dài (đã bỏ thông tin khách) thành đầu việc, chuyển thành thẻ Trello'
+        'Calendar: nhận lời mời (Chấp nhận, Có thể, Không), vào Google Meet; tự tạo lịch hẹn có Meet mời đối tác, nhắc trước 15 phút',
+        'Trello: mở bảng, thêm thẻ, đặt người và hạn, kéo thẻ; Cc thư vào Inbox Trello rồi kéo vào bảng; xem lịch Planner'
       ],
       criteria: [
         'Gửi 3 file bằng link Drive đúng quyền',
         'Nhận diện đúng 5/5 mail mẫu thật hoặc giả',
-        'Tạo đúng 1 lịch hẹn Meet với đối tác, có nhắc',
-        'Từ 90% thẻ Trello có hạn và người phụ trách, có thẻ tạo từ mail forward'
+        'Trả lời đúng 1 lời mời và tạo 1 lịch hẹn Meet có nhắc',
+        'Từ 90% thẻ Trello có hạn và người phụ trách, có thẻ tạo từ thư Cc vào Trello'
       ],
-      timed: { text: 'Forward 3 mail vào Trello thành thẻ có hạn và trả lời 1 lời mời họp', minutes: 10 }
+      timed: { text: 'Cc 3 thư vào Trello, kéo vào bảng và đặt hạn; trả lời 1 lời mời họp', minutes: 10 }
     },
     {
       id: 'M3', name: 'Claude nghiên cứu thị trường và pháp lý', short: 'Claude nghiên cứu', weight: 15, hours: 5, weeks: [2], min: 60,
@@ -109,7 +108,7 @@ window.COURSE = {
       ],
       exercises: [
         'Chốt 3–4 bộ dữ liệu cần lấy và chọn nguồn',
-        'Kiểm 3 điều cho mỗi nguồn, ghi vào nhật ký nguồn',
+        'Lập nhật ký nguồn dữ liệu bằng Sheets trong 00_Quy_tac; kiểm 3 điều cho mỗi nguồn và ghi vào',
         'Xuất chính thức từ extranet, PMS; hoặc mẫu Sheets nhập tay',
         'Công thức IMPORTHTML, IMPORTXML, IMPORTDATA cho trang được phép',
         'Claude thu thập hộ bằng skill hoặc agent từ M4; đối chiếu 5 dòng với trang gốc',
