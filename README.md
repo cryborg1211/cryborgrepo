@@ -1,49 +1,49 @@
-# Web KPI – Lộ trình 5 tuần
+# KPI Web – 5-Week Roadmap
 
-Địa chỉ web: https://cryborg1211.github.io/cryborgrepo/
+Web address: https://cryborg1211.github.io/cryborgrepo/
 
-Web tĩnh để theo dõi KPI và xem bài giảng của lộ trình đào tạo (7 bài học, 35 giờ). Thiết kế cho người lớn tuổi: chữ to, nút lớn, một cột, ít chữ.
+Static site to track KPI and view the lessons of the training roadmap (7 modules, 35 hours). Large text, big buttons, one column, few words.
 
-- Trang chính: điểm KPI, còn thiếu bao nhiêu điểm, 7 bài học kèm tiến độ và hạn, việc làm gần đây, trạng thái lưu.
-- Trang bài học: tích việc đã làm; chấm sản phẩm bằng 3 nút (Chưa có = 0, Tạm được = 2, Tốt = 4); bài bấm giờ (Không đạt = 0, Đạt 1 phần = 60, Đạt hết = 100); ô vi phạm quy tắc (tối đa 60 điểm).
-- Bài giảng: Tổng quan, M1, M2, Trello; xem từng trang với nút Trang trước / Trang tiếp.
-- Điểm bài học = 0,4 × việc đã làm + 0,4 × sản phẩm + 0,2 × bấm giờ; KPI tổng = trung bình có trọng số.
-- Mỗi lần tích tự lưu lên GitHub; mọi thay đổi ghi vào nhật ký kèm KPI lúc đó.
+- Home: KPI score, points still needed, 7 modules with progress and due dates, recent activity, save status.
+- Module page: tick tasks done; rate work with 3 buttons (Not yet = 0, OK = 2, Good = 4); timed check (Fail = 0, Partial = 60, Full pass = 100); rule breach box (caps the module at 60).
+- Lessons: Overview, M1, M2, Trello, M3, M4; go slide by slide with Previous / Next.
+- Module score = 0.4 × tasks done + 0.4 × work quality + 0.2 × timed check; total KPI = weighted average.
+- Every tick saves to GitHub; every change is logged with the KPI at that moment.
 
-## File
+## Files
 
-| File | Nội dung |
+| File | Content |
 | --- | --- |
-| `index.html` | Khung trang |
-| `styles.css` | Giao diện |
-| `data.js` | Nội dung lộ trình: module, bài, tiêu chí, trọng số. Sửa ở đây khi roadmap đổi |
-| `lessons.js`, `img/` | Bài giảng, tự sinh từ deck slide |
-| `app.js` | Tính điểm, tự lưu lên GitHub, bài giảng |
+| `index.html` | Page shell |
+| `styles.css` | Styles |
+| `data.js` | Roadmap content: modules, tasks, criteria, weights. Edit here when the roadmap changes |
+| `lessons.js`, `img/` | Lessons, generated from the slide decks |
+| `app.js` | Scoring, auto-save to GitHub, lessons |
 
-## Dữ liệu lưu ở đâu
+## Where the data is saved
 
-File `progress.json` trên nhánh **`data`** của kho này. Nhánh `data` tách riêng khỏi `main` nên mỗi lần lưu không làm GitHub Pages dựng lại trang.
+File `progress.json` on the **`data`** branch of this repository. The `data` branch is separate from `main`, so saving does not rebuild GitHub Pages.
 
-- Máy **đã kết nối**: mỗi lần tích, sau khoảng 1 giây trang tự ghi lên GitHub. Thanh bên hiện "☁ Đã lưu lên GitHub lúc …". Mất mạng thì 15 giây sau tự thử lại.
-- Máy **chưa kết nối**: vẫn mở và xem được điểm đang lưu trên GitHub, nhưng không lưu được.
-- Kho đang để Public nên ai có link cũng xem được `progress.json`.
-- Mở trang là tải điểm mới nhất từ GitHub. Hai máy cùng chấm một lúc thì lần lưu sau đè lần trước.
+- **Connected** device: about 1 second after each tick the page writes to GitHub. The sidebar shows "☁ Saved to GitHub at …". With no internet it retries after 15 seconds.
+- **Not connected** device: can still open and view the scores saved on GitHub, but cannot save.
+- The repository is Public, so anyone with the link can see `progress.json`.
+- Opening the page loads the latest scores from GitHub. If two devices score at the same time, the later save wins.
 
-## Kết nối một máy (làm 1 lần cho mỗi máy, mỗi trình duyệt)
+## Connect a device (once per device and browser)
 
-1. Đăng nhập GitHub bằng tài khoản chủ kho, mở https://github.com/settings/personal-access-tokens/new (Fine-grained token).
-2. **Token name**: KPI web. **Expiration**: chọn thời hạn, ví dụ 1 năm.
-3. **Repository access**: Only select repositories, chọn `cryborgrepo`.
+1. Sign in to GitHub with the repository owner account, open https://github.com/settings/personal-access-tokens/new (Fine-grained token).
+2. **Token name**: KPI web. **Expiration**: choose a period, for example 1 year.
+3. **Repository access**: Only select repositories, choose `cryborgrepo`.
 4. **Permissions › Repository permissions › Contents**: Read and write.
-5. Bấm **Generate token**, sao chép mã.
-6. Trên web: **Hướng dẫn › Kết nối GitHub**, dán mã, bấm **Kết nối**.
+5. Click **Generate token**, copy the code.
+6. On the web: **How to use › Connect GitHub**, paste the code, click **Connect**.
 
-Mã được giữ trong trình duyệt của máy đó (localStorage, khóa `kpi-gh-token`), không nằm trong kho. Không gửi mã cho ai. Hết hạn thì tạo mã mới và kết nối lại. Muốn thu hồi: xóa token trên GitHub hoặc bấm **Ngắt kết nối máy này**.
+The code is kept in that device's browser (localStorage, key `kpi-gh-token`), not in the repository. Never send the code to anyone. When it expires, create a new one and connect again. To revoke: delete the token on GitHub or click **Disconnect this device**.
 
-## Khi đổi roadmap
+## When the roadmap changes
 
-Sửa `data.js`. Đổi tên bài hay tiêu chí không ảnh hưởng dữ liệu đã tích. Thêm, bớt hoặc đổi thứ tự bài sẽ làm lệch các ô đã tích (dữ liệu theo số thứ tự bài).
+Edit `data.js`. Renaming tasks or criteria does not affect saved ticks. Adding, removing or reordering tasks shifts the saved ticks (data is stored by task number).
 
-## Mở rộng nhiều người dùng (sau này)
+## Several users (later)
 
-Mỗi người một file (ví dụ `progress-<ten>.json`) trên nhánh `data`, hoặc chuyển sang nơi lưu có đăng nhập (Firebase, Supabase) nếu không muốn dữ liệu công khai.
+One file per person (for example `progress-<name>.json`) on the `data` branch, or move to storage with login (Firebase, Supabase) if the data should not be public.

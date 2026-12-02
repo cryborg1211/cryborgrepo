@@ -1,180 +1,183 @@
-// Nội dung lộ trình. Sửa file này khi roadmap đổi (tên bài, tiêu chí, trọng số).
-// Lưu ý: đổi số bài hoặc thứ tự bài sẽ làm lệch dữ liệu đã tích; nên xuất JSON sao lưu trước.
+// Course content. Edit this file when the roadmap changes (lesson names, criteria, weights).
+// Note: changing the number or order of exercises shifts saved ticks; export a JSON backup first.
 window.COURSE = {
-  title: 'Lộ trình 5 tuần: dữ liệu, Claude và dashboard',
+  title: '5-week roadmap: data, Claude and dashboards',
   weeks: 5,
   passKpi: 75,
   moduleMin: 60,
   modules: [
     {
-      id: 'M1', name: 'Drive và bảo mật', short: 'Drive và bảo mật', weight: 20, hours: 4, weeks: [1], min: 75,
-      intro: 'Học đầu tiên. Tài khoản Google dùng chung cho Drive, Gmail, Calendar và connector Claude, nên khóa tài khoản trước, rồi phân vùng, rồi bảo mật từng file, cuối cùng Docs và Sheets cơ bản.',
+      id: 'M1', name: 'Drive and security', short: 'Drive and security', weight: 20, hours: 4, weeks: [1], min: 75,
+      intro: 'Learn this first. One Google account is shared by Drive, Gmail, Calendar and the Claude connector, so lock the account first, then set up folders, then secure each file, and finally Docs and Sheets basics.',
       tips: [
-        'Bật xác minh 2 bước ngay trong buổi học, đừng để về nhà.',
-        'Drive của tôi để nháp cá nhân; dữ liệu công việc để ở Drive dùng chung.',
-        'File Hạn chế (khách, hợp đồng, lương) không bao giờ để “bất kỳ ai có link”.'
+        'Turn on 2-Step Verification during the lesson, not later at home.',
+        'My Drive is for personal drafts; work data goes in the Shared drive.',
+        'Restricted files (guests, contracts, payroll) are never set to “Anyone with the link”.'
       ],
       exercises: [
-        'Bảo mật tài khoản: vào từ ảnh đại diện Gmail, bật xác minh 2 bước, dọn thiết bị và ứng dụng lạ; trên Claude Pro tắt mục cho phép dùng dữ liệu để cải thiện mô hình',
-        'Phân vùng: Drive của tôi và Drive dùng chung; dựng 7 thư mục 00 đến 99; đặt tên NGAY_Nguon_NoiDung_vN',
-        'Quyền từng file: phân loại Công khai, Nội bộ, Hạn chế; chia sẻ “Hạn chế”, đúng vai trò, chặn tải; rà quyền 10 file',
-        'Docs và Sheets: lấy lại bản cũ bằng nhật ký phiên bản; góp ý bằng Đề xuất và Nhận xét; duyệt, chấp nhận hoặc từ chối góp ý',
-        'Dùng thật ít nhất 3 ngày: file mới lưu đúng thư mục và đúng tên'
+        'Account security: open Manage your Google Account from your Gmail picture, turn on 2-Step Verification, remove unknown devices and apps; in Claude Pro turn off the setting that lets your data improve the model',
+        'Folders: My Drive vs Shared drive; build the 7 folders 00 to 99; name files DATE_Source_Content_vN',
+        'Per-file access: classify Public, Internal, Restricted; share as “Restricted” with the right role, block downloads; review access on 10 files',
+        'Docs and Sheets: restore an old version from Version history; give feedback with Suggesting and Comment; accept or reject suggestions',
+        'Use it for real at least 3 days: new files saved in the right folder with the right name'
       ],
       criteria: [
-        'Tài khoản bật xác minh 2 bước, không còn ứng dụng lạ có quyền Drive',
-        'Thư mục chuẩn, từ 90% file mới đúng tên',
-        'Không file Hạn chế nào để “bất kỳ ai có link”; người ngoài chỉ có quyền Người xem',
-        'Khôi phục được bản cũ của một file; góp ý bằng Đề xuất và duyệt góp ý đúng cách'
+        'Account has 2-Step Verification and no unknown apps with Drive access',
+        'Standard folders in place, 90%+ of new files correctly named',
+        'No Restricted file set to “Anyone with the link”; outsiders only have Viewer access',
+        'Can restore an old version of a file; gives feedback with Suggesting and reviews suggestions correctly'
       ],
-      timed: { text: 'Tìm đúng 3 file và chuyển quyền 1 file từ “bất kỳ ai có link” về “Hạn chế”', minutes: 5 }
+      timed: { text: 'Find 3 specific files and change 1 file from “Anyone with the link” to “Restricted”', minutes: 5 }
     },
     {
-      id: 'M2', name: 'Mail, Calendar, Trello', short: 'Mail, lịch, Trello', weight: 5, hours: 3, weeks: [1], min: 60,
-      intro: 'Học sau Drive vì gửi file qua mail dùng lại phần quyền file của M1. Trello học cuối vì thư Cc vào Trello sẽ thành thẻ để kéo vào bảng. Nhãn và bộ lọc Gmail do HR lo.',
+      id: 'M2', name: 'Mail, Calendar, Trello', short: 'Mail, Calendar, Trello', weight: 5, hours: 3, weeks: [1], min: 60,
+      intro: 'Learn after Drive because sending files by mail reuses the file access rules from M1. Trello comes last because mail you Cc to Trello becomes cards you drag onto the board. Gmail labels and filters are handled by HR.',
       tips: [
-        'Gửi file bằng link Drive thay vì đính kèm, chọn đúng quyền trước khi gửi.',
-        'Mail đòi đăng nhập extranet hay xác nhận thanh toán: không bấm link, tự vào bằng địa chỉ đã lưu.',
-        'Lưu địa chỉ Inbox Trello vào danh bạ Gmail tên “Trello Inbox” để Cc cho nhanh.'
+        'Send files as Drive links instead of attachments, and set the right access before sending.',
+        'Mail asking you to log in to an extranet or confirm a payment: do not click the link, go there yourself using the saved address.',
+        'Save your Trello Inbox address in Gmail contacts as “Trello Inbox” so Cc is quick.'
       ],
       exercises: [
-        'Gmail cơ bản: gửi, trả lời, chuyển tiếp, CC và BCC; gửi file bằng link Drive đúng quyền',
-        'Tìm kiếm, lưu trữ và thùng rác: tìm theo người gửi; lưu trữ thư đã xong; lấy lại thư trong thùng rác',
-        'Nhận diện mail giả và link độc: kiểm người gửi thật; đọc tên miền trước dấu / đầu tiên; nhận ra chữ giả, đuôi lạ, link rút gọn; file lạ, mã QR, trang xin quyền; báo cáo lừa đảo',
-        'Calendar: nhận lời mời (Chấp nhận, Có thể, Không), vào Google Meet; tự tạo lịch hẹn có Meet mời đối tác, nhắc trước 15 phút',
-        'Trello: mở bảng, thêm thẻ, đặt người và hạn, kéo thẻ; Cc thư vào Inbox Trello rồi kéo vào bảng; xem lịch Planner'
+        'Gmail basics: send, reply, forward, Cc and Bcc; send a file as a Drive link with the right access',
+        'Search, Archive and Trash: search by sender; archive finished mail; recover mail from Trash',
+        'Spot fake mail and dangerous links: check the real sender; read the domain before the first /; spot look-alike letters, odd endings, short links; unknown files, QR codes, pages asking for access; Report phishing',
+        'Calendar: answer an invite (Yes, Maybe, No), join Google Meet; create your own event with Meet, invite a partner, 15-minute notification',
+        'Trello: open the board, add cards, set members and dates, drag cards; Cc mail into the Trello Inbox and drag it to the board; view Planner'
       ],
       criteria: [
-        'Gửi 3 file bằng link Drive đúng quyền',
-        'Nhận diện đúng 5/5 mail mẫu và 5/5 link mẫu thật hoặc giả',
-        'Trả lời đúng 1 lời mời và tạo 1 lịch hẹn Meet có nhắc',
-        'Từ 90% thẻ Trello có hạn và người phụ trách, có thẻ tạo từ thư Cc vào Trello'
+        'Sends 3 files as Drive links with the right access',
+        'Correctly judges 5/5 sample mails and 5/5 sample links as real or fake',
+        'Answers 1 invite correctly and creates 1 Meet event with a notification',
+        '90%+ of Trello cards have a date and an owner; at least one card came from mail Cc’d to Trello'
       ],
-      timed: { text: 'Cc 3 thư vào Trello, kéo vào bảng và đặt hạn; trả lời 1 lời mời họp', minutes: 10 }
+      timed: { text: 'Cc 3 mails into Trello, drag them to the board and set dates; answer 1 meeting invite', minutes: 10 }
     },
     {
-      id: 'M3', name: 'Claude nghiên cứu thị trường và pháp lý', short: 'Claude nghiên cứu', weight: 15, hours: 5, weeks: [2], min: 60,
-      intro: 'Claude tìm nhanh, người kiểm. Mọi số liệu và điều luật Claude đưa ra phải có link nguồn và được tự mở kiểm trước khi dùng.',
+      id: 'M3', name: 'Claude basics on the desktop app', short: 'Claude basics', weight: 15, hours: 5, weeks: [2], min: 60,
+      intro: 'Claude searches fast, you check. Use the Claude desktop app: turn on the right features, write 5-part prompts, ask Claude to critique, and open every source link yourself before using a figure or a law.',
       tips: [
-        'Đánh dấu từng thông tin: Đã kiểm, Chưa kiểm, Không tìm thấy. Mục Không tìm thấy thì bỏ.',
-        'Vấn đề pháp lý quan trọng ghi vào cột “cần hỏi luật sư”.'
+        'Mark each piece of information: Verified, Not checked, Not found. Drop anything Not found.',
+        'Important legal questions go in the “ask the lawyer” column.',
+        'Never paste Restricted data (guests, contracts, payroll) into Claude.'
       ],
       exercises: [
-        'Viết brief nghiên cứu: câu hỏi, khu vực, phân khúc, hạng sao, nguồn được phép',
-        'Bảng so sánh đối thủ cùng phân khúc có link nguồn',
-        'Danh mục pháp lý: tên văn bản, hiệu lực, link văn bản gốc',
-        'Kiểm chứng ít nhất 10 thông tin với nguồn gốc',
-        'Claude phân tích bảng giá; tự kiểm lại 3 con số',
-        'Lưu vào 05_Nghien_cuu, ghi nguồn vào nhật ký'
+        'Open the desktop app: start a new chat, attach a file, find old chats',
+        'Turn features on and off: web search, connectors, memory; turn off model training in Settings',
+        'Write a 5-part prompt (role, context, task, output format, limits); compare with a one-line prompt',
+        'Ask Claude to critique: weak points, missing data, what would change the answer',
+        'Ask for sources: every figure and law has a link; open and check at least 10 items',
+        'Market research: competitor table for the same segment with source links, saved in 05_Research',
+        'Legal list: document name, in force or not, link to the original text, saved in Legal_list'
       ],
       criteria: [
-        'Mọi số liệu và điều luật có nguồn mở được',
-        'Từ 90% mục đã kiểm chứng',
-        'Phân biệt rõ sự thật, suy luận và chưa rõ',
-        'Kết luận dẫn đến hành động (giá, khuyến mãi, việc cần hỏi luật sư)'
+        'Every figure and law has a source that opens',
+        '90%+ of items verified',
+        'Clearly separates Fact, Inference and Unclear',
+        'Conclusions lead to actions (price, promotion, questions for the lawyer)'
       ],
-      timed: { text: 'Câu hỏi pháp lý mới: danh sách văn bản có link gốc, sai tối đa 1 mục', minutes: 20 }
+      timed: { text: 'New legal question: list of documents with original links, at most 1 item wrong', minutes: 20 }
     },
     {
-      id: 'M4', name: 'Làm chủ Claude: prompt, cá nhân hóa, skill, agent', short: 'Làm chủ Claude', weight: 10, hours: 7, weeks: [2, 3], min: 60,
-      intro: 'Giao việc cho Claude để kết quả ổn định, lặp lại được và an toàn. Dùng Claude Pro: có Projects, skill và connector; một số tính năng agent có thể không có trên Pro, kiểm trực tiếp trên tài khoản.',
+      id: 'M4', name: 'Mastering Claude: Projects, skills, agents, Code, Research', short: 'Mastering Claude', weight: 10, hours: 7, weeks: [2, 3], min: 60,
+      intro: 'Give Claude work so results are stable, repeatable and safe. Projects keep instructions and files, skills package repeat jobs, connectors let Claude do multi-step tasks, the Code tab handles hard file work, and Research digs deep for figures and data. Some features may not be on every plan: check on the account.',
       tips: [
-        'Prompt đủ 5 phần: vai trò, bối cảnh, nhiệm vụ, định dạng đầu ra, ràng buộc.',
-        'Không đưa dữ liệu Hạn chế vào Project, skill hay connector.',
-        'Mọi việc Claude làm ra bên ngoài (gửi mail, sửa dữ liệu) phải qua bước người duyệt.'
+        'No Restricted data in a Project, skill or connector.',
+        'Anything Claude does outside (sending mail, changing data) needs a person to approve first.',
+        'In the Code tab: work on a copy of the folder, read the plan first, click Allow only when you understand the step.'
       ],
       exercises: [
-        'Prompt đủ 5 phần, có ví dụ mẫu; so sánh với prompt sơ sài',
-        'Thư viện 10 prompt cho việc khách sạn, lưu vào 00_Quy_tac',
-        'Cá nhân hóa: hướng dẫn cá nhân trong cài đặt, 1 Project có hướng dẫn và file tham chiếu',
-        'Đóng gói một việc lặp lại (báo cáo giá hằng tuần) thành skill; chạy 3 lần',
-        'Giao Claude việc nhiều bước qua connector, có điểm người duyệt',
-        'Ghi lại việc đã giao cho Claude; đối chiếu 5 kết quả với dữ liệu gốc',
-        'Skill kiểm tra link, thư, file nghi ngờ: dán link (không bấm) hoặc nội dung thư; Claude chỉ ra dấu hiệu lừa đảo, đánh cắp dữ liệu hay quyền truy cập, kết luận và cách xử lý'
+        'Projects: one Project with instructions and reference files; a library of 10 hotel prompts saved in 00_Rules',
+        'Skills: turn a repeat job (weekly rate report) into a skill; run it 3 times',
+        'Basic agent without code: give Claude a multi-step task through connectors, with a point where you approve',
+        'Code tab for hard tasks: choose a work folder (a copy), read the plan, Allow or Deny each step; merge or clean several files',
+        'Research: deep research on one market question; check 5 figures against the original sources',
+        'Find figures and niche data: ask for official data, small sources and tables; record each source in the source log',
+        'Insight: Claude reads sample_prices.xlsx and writes 3 insights; you check each number',
+        'Safety skill: paste a link (do not click) or a mail; Claude points out signs of phishing or data theft, gives a verdict (Safe, Suspicious, Dangerous) and what to do'
       ],
       criteria: [
-        'Prompt đủ 5 phần và cho kết quả dùng được',
-        'Project có hướng dẫn và file tham chiếu, không chứa dữ liệu Hạn chế',
-        'Skill cho cùng định dạng 3/3 lần',
-        'Có điểm người duyệt trước mọi hành động ra bên ngoài, đúng 5/5 kết quả kiểm'
+        'Project has instructions and reference files, no Restricted data',
+        'Skill gives the same format 3/3 times',
+        'A person approves before every outside action; Code tab work done on a copy',
+        'Insights and research figures match the source 5/5'
       ],
-      timed: { text: 'Gom 20 đánh giá của khách thành 5 chủ đề, kết quả dùng được', minutes: 15 }
+      timed: { text: 'Group 20 guest reviews into 5 themes, usable result', minutes: 15 }
     },
     {
-      id: 'M5', name: 'Thu thập dữ liệu và làm sạch, không code', short: 'Thu thập dữ liệu', weight: 15, hours: 6, weeks: [3, 4], min: 60,
-      intro: 'Nguồn phải đạt 3 điều: được phép, uy tín, ổn định. Booking.com, Agoda, Traveloka, Tripadvisor, Google thường cấm thu thập tự động: chỉ dùng đường chính thức hoặc xem và nhập tay.',
+      id: 'M5', name: 'Collecting and cleaning data, no code', short: 'Collecting data', weight: 15, hours: 6, weeks: [3, 4], min: 60,
+      intro: 'A source must pass 3 checks: allowed, trustworthy, stable. Booking.com, Agoda, Traveloka, Tripadvisor and Google usually forbid automated collection: use official exports or look and type by hand.',
       tips: [
-        'Thứ tự ưu tiên: xuất chính thức, rồi công thức Sheets, rồi Claude thu thập hộ.',
-        'Dữ liệu thô lưu nguyên trạng; chỉ sửa ở bản sạch và ghi lại mọi bước.'
+        'Order of preference: official export, then Sheets formulas, then Claude collects for you.',
+        'Keep raw data as it is; only change the clean copy and log every step.'
       ],
       exercises: [
-        'Chốt 3–4 bộ dữ liệu cần lấy và chọn nguồn',
-        'Lập nhật ký nguồn dữ liệu bằng Sheets trong 00_Quy_tac; kiểm 3 điều cho mỗi nguồn và ghi vào',
-        'Xuất chính thức từ extranet, PMS; hoặc mẫu Sheets nhập tay',
-        'Công thức IMPORTHTML, IMPORTXML, IMPORTDATA cho trang được phép',
-        'Claude thu thập hộ bằng skill hoặc agent từ M4; đối chiếu 5 dòng với trang gốc',
-        'Lưu thô vào 01, làm sạch sang 02, ghi nhật ký làm sạch',
-        'Kiểm chất lượng bằng công thức; không lấy dữ liệu cá nhân'
+        'Pick 3–4 datasets to collect and choose sources',
+        'Build a data source log in Sheets in 00_Rules; run the 3 checks on each source and record them',
+        'Official export from the extranet or PMS, or a Sheets template for manual entry',
+        'IMPORTHTML, IMPORTXML, IMPORTDATA formulas for allowed pages',
+        'Claude collects with a skill or agent from M4; compare 5 rows with the original page',
+        'Save raw in 01, clean into 02, keep a cleaning log',
+        'Check quality with formulas; collect no personal data'
       ],
       criteria: [
-        'Nguồn đạt 3 điều và có ghi lại việc kiểm tra',
-        'Thô và sạch tách riêng',
-        'Mỗi dòng truy được nguồn và thời điểm',
-        'Ô trống dưới 5%, không dòng trùng'
+        'Sources pass the 3 checks and the checks are recorded',
+        'Raw and clean kept apart',
+        'Every row traces to a source and a time',
+        'Blank cells under 5%, no duplicate rows'
       ],
-      timed: { text: 'Chạy lại quy trình và cập nhật dữ liệu mới từ thô đến sạch', minutes: 20 }
+      timed: { text: 'Rerun the process and update new data from raw to clean', minutes: 20 }
     },
     {
-      id: 'M6', name: 'Dashboard cho Ban Giám đốc', short: 'Dashboard', weight: 25, hours: 6, weeks: [4, 5], min: 60,
-      intro: 'Google Sheets là bản gốc và nơi dựng dashboard. Claude và Excel chỉ đọc hoặc nhận bản xuất, không sửa ngược.',
+      id: 'M6', name: 'Dashboard for the Board of Directors', short: 'Dashboard', weight: 25, hours: 6, weeks: [4, 5], min: 60,
+      intro: 'Google Sheets is the master copy and where the dashboard is built. Claude and Excel only read it or get an export, never write back.',
       tips: [
-        'Mỗi biểu đồ phải trả lời một câu hỏi ra quyết định.',
-        'Link xuất bản CSV ai có link cũng xem được: chỉ dùng cho dữ liệu Công khai.'
+        'Every chart must answer one decision question.',
+        'A published CSV link can be seen by anyone with the link: only use it for Public data.'
       ],
       exercises: [
-        'Phác 5–7 chỉ số: Công suất, ADR, RevPAR, chỉ số giá, điểm đánh giá, doanh thu theo nguồn',
-        'Mô hình dữ liệu: bảng vận hành, giá đối thủ, đánh giá; khóa ngày và tên khách sạn',
-        'Công thức SUMIFS, XLOOKUP, QUERY; kiểm chéo 5 số',
-        'Dựng dashboard một trang trên Sheets, có cảnh báo màu',
-        'Ghi nguồn, ngày cập nhật; phân quyền chỉ xem',
-        'Claude rà dashboard, viết 3 nhận định; tự kiểm số',
-        'Nối Claude, xuất Excel, kiểm số trên Excel khớp Sheets'
+        'Sketch 5–7 metrics: Occupancy, ADR, RevPAR, price index, review score, revenue by channel',
+        'Data model: operations table, competitor rates, reviews; keys are date and hotel name',
+        'SUMIFS, XLOOKUP, QUERY formulas; cross-check 5 numbers',
+        'Build a one-page dashboard in Sheets with color alerts',
+        'Show source and last update date; share as view only',
+        'Claude reviews the dashboard and writes 3 insights; you check the numbers',
+        'Connect Claude, export to Excel, check the Excel numbers match Sheets'
       ],
       criteria: [
-        'Số khớp dữ liệu gốc (kiểm 5 số, cả Sheets và Excel)',
-        'Mỗi biểu đồ trả lời một câu hỏi ra quyết định',
-        'Có nguồn và ngày cập nhật',
-        'Cập nhật và xuất không quá 10 phút'
+        'Numbers match the source (check 5 numbers, in Sheets and Excel)',
+        'Every chart answers one decision question',
+        'Source and update date shown',
+        'Update and export in 10 minutes or less'
       ],
-      timed: { text: 'Thêm một chỉ số mới vào dashboard và kiểm lại số', minutes: 20 }
+      timed: { text: 'Add one new metric to the dashboard and recheck the numbers', minutes: 20 }
     },
     {
-      id: 'M7', name: 'Capstone: báo cáo thị trường và giá', short: 'Capstone', weight: 10, hours: 4, weeks: [5], min: 75,
-      intro: 'Chạy trọn chuỗi cho một câu hỏi thật, ví dụ có nên tăng giá cuối tuần tháng sau không.',
+      id: 'M7', name: 'Capstone: market and pricing report', short: 'Capstone', weight: 10, hours: 4, weeks: [5], min: 75,
+      intro: 'Run the whole chain for one real question, for example: should we raise weekend prices next month?',
       tips: [
-        'Mỗi ý trong khuyến nghị có số liệu và link nguồn.',
-        'Bài bấm giờ là phép thử SOP: người chưa học làm theo được.'
+        'Every point in the recommendation has figures and a source link.',
+        'The timed check tests the SOP: someone who never took the course can follow it.'
       ],
       exercises: [
-        'Chọn một câu hỏi thật',
-        'Chạy trọn chuỗi: brief, Claude nghiên cứu, kiểm pháp lý và điều khoản, thu thập, làm sạch, dashboard',
-        'Khuyến nghị một trang, mỗi ý có số liệu và nguồn',
-        'SOP một trang để người khác cập nhật hằng tuần',
-        'Trình bày 10 phút cho người ra quyết định'
+        'Pick one real question',
+        'Run the whole chain: brief, Claude research, legal and terms check, collect, clean, dashboard',
+        'One-page recommendation, every point with figures and a source',
+        'One-page SOP so someone else can update it weekly',
+        'Present for 10 minutes to the decision maker'
       ],
       criteria: [
-        'Truy ngược đủ chuỗi từ kết luận về nguồn',
-        'Tuân thủ quy tắc dữ liệu và pháp lý đã ghi',
-        'Người khác làm theo SOP được',
-        'Khuyến nghị có số liệu hỗ trợ'
+        'Full chain traces back from the conclusion to the sources',
+        'Follows the recorded data and legal rules',
+        'Someone else can follow the SOP',
+        'Recommendation is backed by figures'
       ],
-      timed: { text: 'Người khác cập nhật dashboard theo SOP, hỏi lại không quá 2 lần', minutes: 30 }
+      timed: { text: 'Someone else updates the dashboard using the SOP, asking at most 2 questions', minutes: 30 }
     }
   ],
   compliance: [
-    'Thu thập từ nguồn mà điều khoản cấm hoặc chưa kiểm tra điều khoản',
-    'Để dữ liệu Hạn chế ở chế độ “bất kỳ ai có link”, hoặc đưa vào Claude khi chưa được phép',
-    'Dùng số liệu hoặc điều luật do Claude nêu mà chưa đối chiếu nguồn gốc',
-    'Để Claude tự gửi mail, sửa dữ liệu gốc hoặc đăng nhập thay người mà không có bước duyệt'
+    'Collecting from a source whose terms forbid it, or without checking the terms',
+    'Leaving Restricted data on “Anyone with the link”, or giving it to Claude without permission',
+    'Using a figure or law from Claude without checking the original source',
+    'Letting Claude send mail, change master data or log in for you without an approval step'
   ]
 };

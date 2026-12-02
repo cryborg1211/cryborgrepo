@@ -1,4 +1,4 @@
-/* Giao diện cho người lớn tuổi: chữ to, tương phản cao, nút lớn, một cột */
+/* Large text, high contrast, big buttons, one column */
 :root {
   --bg: #f5f5f0; --card: #ffffff; --ink: #1a1a1a; --soft: #4a4a4a; --line: #c9c9c0;
   --brand: #14505e; --brand-ink: #ffffff;
@@ -14,7 +14,7 @@ button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 4px solid #e0a020; outline-offset: 3px; }
 .wrap { max-width: 760px; width: 100%; margin: 0 auto; min-width: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 20px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); }
 
-/* thanh bên */
+/* sidebar */
 .layout { display: grid; grid-template-columns: 290px 1fr; min-height: 100vh; }
 .side { background: #ffffff; border-right: 2px solid var(--line); padding: calc(env(safe-area-inset-top, 0px) + 20px) 14px 24px max(14px, env(safe-area-inset-left, 0px)); position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 .side .head { font-weight: 700; font-size: 1.1rem; color: var(--brand); padding: 0 8px 12px; }
@@ -38,7 +38,7 @@ button, input { font: inherit; color: inherit; }
   .side.open { display: block; }
 }
 
-/* trang hướng dẫn */
+/* guide page */
 .guide h1 { font-size: 1.8rem; margin-bottom: 8px; }
 .guide .big-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .guide .big-steps li { display: flex; gap: 16px; align-items: flex-start; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 16px 18px; }
@@ -49,7 +49,7 @@ button, input { font: inherit; color: inherit; }
 .parts .box b { display: block; font-size: 1.6rem; color: var(--brand); }
 .simple { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; font-size: 1.05rem; }
 
-/* điểm tổng */
+/* total score */
 .hero { background: var(--brand); color: var(--brand-ink); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
 .hero .label { font-size: 1.05rem; opacity: .9; }
 .hero .score { font-size: 4rem; font-weight: 700; line-height: 1.05; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
@@ -61,7 +61,7 @@ button, input { font: inherit; color: inherit; }
 h2.sec { font-size: 1.35rem; margin: 28px 0 12px; }
 .hint { color: var(--soft); margin: -6px 0 14px; }
 
-/* danh sách module */
+/* module list */
 .mods { display: flex; flex-direction: column; gap: 12px; }
 .mod { display: block; width: 100%; text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 16px 18px; cursor: pointer; text-decoration: none; color: var(--ink); }
 .mod:hover { border-color: var(--brand); }
@@ -77,11 +77,11 @@ h2.sec { font-size: 1.35rem; margin: 28px 0 12px; }
 .tag.no { background: var(--no-bg); color: var(--no); }
 .tag.idle { background: #ececE6; color: var(--soft); }
 
-/* hướng dẫn */
+/* guide */
 .steps { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 8px; font-size: 1.05rem; }
 .box { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 18px 20px; }
 
-/* nút */
+/* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 10px 22px; border-radius: 12px; border: 2px solid var(--brand); background: var(--card); color: var(--brand); font-weight: 700; font-size: 1.05rem; cursor: pointer; text-decoration: none; }
 .btn.main { background: var(--brand); color: var(--brand-ink); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -126,13 +126,13 @@ details.rules ul { margin: 10px 0; padding-left: 1.2em; color: var(--soft); }
 .log .when { color: var(--soft); font-size: .88rem; display: block; }
 .notice { background: var(--mid-bg); color: var(--mid); border-radius: 12px; padding: 12px 16px; font-weight: 600; margin-bottom: 16px; }
 
-/* trạng thái lưu */
+/* save status */
 .sync-status { font-size: .9rem; font-weight: 600; color: var(--soft); margin: 8px 0 0; }
 .sync-status.saved { color: var(--ok); }
 .sync-status.error, .sync-status.off { color: var(--no); }
 .sync-status.readonly { color: var(--mid); }
 
-/* bài giảng */
+/* lessons */
 .wrap.wide { max-width: 1100px; }
 .lesson-title { font-weight: 700; color: var(--brand); margin: 0 0 10px; font-size: 1.05rem; }
 .slide-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 0; flex-wrap: wrap; }
@@ -179,3 +179,14 @@ details.rules ul { margin: 10px 0; padding-left: 1.2em; color: var(--soft); }
   html { font-size: 18px; }
   .hero .score { font-size: 3.4rem; }
 }
+
+/* Claude deck */
+.slide .ph { min-height: 220px; border-radius: 12px; border: 3px dashed var(--line); background: #f5f5f0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px; text-align: center; }
+.slide .ph p { color: var(--soft); }
+.slide .prompt { background: #f5f5f0; border: 2px solid var(--line); border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.slide .prompt.bad .lbl { color: #a12a1f; }
+.slide .prompt.ok .lbl { color: #1d6b35; }
+.slide .card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.slide .pill.ok { background: #dff1e3; color: #1d6b35; }
+.slide .pill.warn { background: #fbefd5; color: #7a4f00; }
+.slide .pill.bad { background: #f8dedb; color: #a12a1f; }
